@@ -1,0 +1,42 @@
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+type Query {
+  # Get all jobs
+  Jobs: [Job!]!
+  
+  # Get job by ID
+  Job(id: ID!): Job
+  
+  # Get job status statistics
+  JobStatus: JobStatus!
+}
+
+type Mutation {
+  # Enqueue a single job
+  Enqueue(task: String!): Job!
+  
+  # Create multiple jobs simultaneously
+  SimultaneousCreateJob(job1: String!, job2: String!, job3: String!): [Job!]!
+  
+  # Simulate unstable job that fails twice before succeeding
+  SimulateUnstableJob: Job!
+}
+
+type Job {
+  # Gunakan kapitalisasi pertama untuk semua field
+  # Karena library graph-gophers membutuhkan exported methods
+  Id: ID!
+  Task: String!
+  Status: String!
+  Attempts: Int!
+}
+
+type JobStatus {
+  Pending: Int!
+  Running: Int!
+  Failed: Int!
+  Completed: Int!
+}
